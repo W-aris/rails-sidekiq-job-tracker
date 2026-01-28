@@ -1,0 +1,23 @@
+<h1>Sidekiq Job Demo</h1>
+
+<%= button_to "Run Background Job",
+              run_job_path,
+              method: :post %>
+
+<h2>Job Status</h2>
+
+<table border="1" cellpadding="8">
+  <tr>
+    <th>Job ID</th>
+    <th>Status</th>
+    <th>Created At</th>
+  </tr>
+
+  <% @job_runs.each do |job| %>
+    <tr>
+      <td><%= job.job_id %></td>
+      <td><%= job.status %></td>
+      <td><%= job.created_at.strftime("%H:%M:%S") %></td>
+    </tr>
+  <% end %>
+</table>
